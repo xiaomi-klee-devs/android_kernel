@@ -193,3 +193,8 @@ sphinx_*/
 
 # bc language scripts (not LLVM bitcode)
 !kernel/time/timeconst.bc
+
+# Ignore build tools
+toolchains/
+anykernel/
+compile.log
