@@ -10,6 +10,7 @@ load("@rules_pkg//pkg:install.bzl", "pkg_install")
 load("@rules_pkg//pkg:mappings.bzl", "pkg_filegroup", "pkg_files", "strip_prefix")
 load("@rules_pkg//pkg:pkg.bzl", "pkg_zip")
 load("@rules_python//python:defs.bzl", "py_library")
+load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
 load(
     "//build/kernel/kleaf:common_kernels.bzl",
     "common_kernel",
@@ -293,6 +294,17 @@ common_kernel(
     system_dlkm_extra_archive_files = [":generate_gki_module_info_arm64"],
     trim_nonlisted_kmi = True,
     visibility = ["//visibility:public"],
+)
+
+copy_to_dist_dir(
+    name = "kernel_aarch64_uapi_headers_dist",
+    data = [":kernel_aarch64_uapi_headers"],
+    flat = True,
+)
+
+alias(
+    name = "kernel_uapi_headers_dist",
+    actual = ":kernel_aarch64_uapi_headers_dist",
 )
 
 fail_rule(

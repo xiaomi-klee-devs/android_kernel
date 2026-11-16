@@ -106,6 +106,7 @@ _ARM64_GKI_MODULES_LIST = [
     "drivers/hwtracing/coresight/coresight-replicator.ko",
     "drivers/hwtracing/coresight/coresight-trbe.ko",
     "drivers/perf/dwc_pcie_pmu.ko",
+    "net/tls/tls.ko",
 ]
 
 _X86_GKI_MODULES_LIST = [
@@ -312,6 +313,7 @@ _COMMON_UNPROTECTED_MODULES_LIST = [
     "drivers/hwtracing/coresight/coresight-replicator.ko",
     "drivers/hwtracing/coresight/coresight-trbe.ko",
     "mm/zsmalloc.ko",
+    "net/tls/tls.ko",
 ]
 
 # buildifier: disable=unused-variable
