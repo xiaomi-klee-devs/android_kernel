@@ -54,7 +54,7 @@ jobs:
       run: |
         git config user.name "github-actions[bot]"
         git config user.email "github-actions[bot]@users.noreply.github.com"
-        git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/xiaomi-klee-devs/android_kernel-6.6
+        git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/xiaomi-klee-devs/android_kernel
 
     - name: Set DATE and TAG
       run: |
@@ -80,8 +80,8 @@ jobs:
         tag_name: ${{ env.TAG }}
         files: artifact/*
         body: |
-          Device Target: Generic Kernel Image 6.6
-          Kernel Source: https://github.com/xiaomi-klee-devs/android_kernel-6.6.git
-          Kernel Version: 6.6
+          Device Target: Generic Kernel Image 6.6.163
+          Kernel Source: https://github.com/xiaomi-klee-devs/android_kernel.git
+          Kernel Version: 6.6.163
           Variant: Auto (NoKSU + KSU if CONFIG_KSU detected)
           Clang: AOSP Clang
