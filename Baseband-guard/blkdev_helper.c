@@ -3,6 +3,10 @@
 #include <linux/err.h>
 #include <linux/string.h>
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 15, 0)
+#include "blk.h"
+#endif
+
 #include "baseband_guard.h"
 #include "blkdev_helper.h"
 
@@ -104,7 +108,12 @@ bool is_allowed_partition_dev_resolve(dev_t dev)
 	if (!dev)
 		return false;
 
+	// https://github.com/torvalds/linux/commit/5f33b5226c9d92359e58e91ad0bf0c1791da36a1
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 15, 0)
 	bdev = blkdev_get_no_open(dev);
+#else
+	bdev = blkdev_get_no_open(dev, false);
+#endif
 	if (IS_ERR_OR_NULL(bdev))
 		return false;
 
