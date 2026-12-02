@@ -236,6 +236,24 @@ extern void hrtimer_setup_on_stack(struct hrtimer *timer,
 extern void hrtimer_setup_sleeper_on_stack(struct hrtimer_sleeper *sl, clockid_t clock_id,
 					   enum hrtimer_mode mode);
 
+/*
+ * Compatibility for legacy external modules which still call hrtimer_init()
+ * and assign timer->function afterwards.  hrtimer_setup() requires the
+ * callback at setup time, so install a safe dummy callback here; legacy code
+ * overwrites it before starting the timer.
+ */
+static inline void hrtimer_init(struct hrtimer *timer, clockid_t clock_id,
+				enum hrtimer_mode mode)
+{
+	hrtimer_setup(timer, hrtimer_dummy_timeout, clock_id, mode);
+}
+
+static inline void hrtimer_init_on_stack(struct hrtimer *timer, clockid_t clock_id,
+					 enum hrtimer_mode mode)
+{
+	hrtimer_setup_on_stack(timer, hrtimer_dummy_timeout, clock_id, mode);
+}
+
 #ifdef CONFIG_DEBUG_OBJECTS_TIMERS
 extern void destroy_hrtimer_on_stack(struct hrtimer *timer);
 #else
