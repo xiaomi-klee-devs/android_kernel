@@ -535,6 +535,7 @@ write_file(
 )
 
 kernel_build(
+    pahole = ":pahole",
     name = "kernel_aarch64_microdroid_16k",
     srcs = [":kernel_aarch64_sources"],
     outs = [
@@ -572,6 +573,7 @@ pkg_install(
 # Microdroid is not a real device. The kernel image is built with special
 #  configs to reduce the size. Hence, not using mixed build.
 kernel_build(
+    pahole = ":pahole",
     name = "kernel_x86_64_microdroid",
     srcs = [":kernel_x86_64_sources"],
     outs = X86_64_OUTS,
@@ -599,6 +601,7 @@ pkg_install(
 )
 
 kernel_build(
+    pahole = ":pahole",
     name = "kernel_aarch64_crashdump",
     srcs = [":kernel_aarch64_sources"],
     outs = [
@@ -628,6 +631,7 @@ pkg_install(
 )
 
 kernel_build(
+    pahole = ":pahole",
     name = "kernel_x86_64_crashdump",
     srcs = [":kernel_x86_64_sources"],
     outs = X86_64_OUTS,
@@ -655,6 +659,7 @@ pkg_install(
 )
 
 kernel_build(
+    pahole = ":pahole",
     name = "wonder_aarch64",
     outs = [],
     base_kernel = ":kernel_aarch64",
@@ -968,6 +973,7 @@ _DB845C_WATCHDOG_MODULE_OUTS = [
 ]
 
 kernel_build(
+    pahole = ":pahole",
     name = "db845c",
     srcs = [":kernel_aarch64_sources"],
     outs = [
@@ -1115,6 +1121,7 @@ _ROCKPI4_WATCHDOG_MODULE_OUTS = [
 
 # TODO(b/258259749): Convert rockpi4 to mixed build
 kernel_build(
+    pahole = ":pahole",
     name = "rockpi4",
     srcs = [":kernel_aarch64_sources"],
     outs = [
@@ -1296,6 +1303,7 @@ _AMLOGIC_WATCHDOG_MODULE_OUTS = [
 ]
 
 kernel_build(
+    pahole = ":pahole",
     name = "yukawa",
     srcs = [":kernel_aarch64_sources"],
     outs = [
@@ -1361,6 +1369,7 @@ pkg_install(
 )
 
 kernel_build(
+    pahole = ":pahole",
     name = "fips140",
     outs = [],
     base_kernel = ":kernel_aarch64",
@@ -1400,6 +1409,7 @@ pkg_install(
 
 # tools/bazel build --allow_undeclared_modules //common:kernel_aarch64_allmodconfig
 kernel_build(
+    pahole = ":pahole",
     name = "kernel_aarch64_allmodconfig",
     srcs = [":kernel_aarch64_sources"],
     # Hack to actually check the build.
@@ -1418,6 +1428,7 @@ kernel_build(
 
 # tools/bazel build --allow_undeclared_modules //common:kernel_x86_64_allmodconfig
 kernel_build(
+    pahole = ":pahole",
     name = "kernel_x86_64_allmodconfig",
     srcs = [":kernel_x86_64_sources"],
     # Hack to actually check the build.
@@ -1445,6 +1456,7 @@ modinfo_summary_report(
 
 # tools/bazel build --allow_undeclared_modules //common:kernel_arm_allmodconfig
 kernel_build(
+    pahole = ":pahole",
     name = "kernel_arm_allmodconfig",
     # We don't have an arm-specific source list, so use the common one.
     srcs = [":common_kernel_sources"],

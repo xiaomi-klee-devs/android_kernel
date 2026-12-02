@@ -21,6 +21,13 @@ KBUILD_CFLAGS += $(call cc-option, -Wno-address-of-packed-member)
 KBUILD_CFLAGS += -Wmissing-declarations
 KBUILD_CFLAGS += -Wmissing-prototypes
 
+# Out-of-tree vendor drivers predate these warnings and are often built with
+# -Werror.  Keep them building without touching every vendor Makefile.
+ifdef KBUILD_EXTMOD
+KBUILD_CFLAGS += -Wno-missing-declarations
+KBUILD_CFLAGS += -Wno-missing-prototypes
+endif
+
 ifneq ($(CONFIG_FRAME_WARN),0)
 KBUILD_CFLAGS += -Wframe-larger-than=$(CONFIG_FRAME_WARN)
 endif
