@@ -248,6 +248,9 @@ extern u64 module_direct_base;
 extern u64 module_plt_base;
 #endif
 
+/* the kernel virtual address of _text */
+extern u64			kimage_vaddr;
+
 /* the offset between the kernel virtual and physical mappings */
 extern u64			kimage_voffset;
 
