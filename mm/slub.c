@@ -5750,6 +5750,18 @@ void *__kmalloc_noprof(size_t size, gfp_t flags)
 }
 EXPORT_SYMBOL(__kmalloc_noprof);
 
+/*
+ * Compatibility helper for prebuilt vendor modules that were linked against
+ * older kernels. 6.18 replaced kmalloc_trace() with the alloc_hooks() family,
+ * but the shipped objects still call it. Callers pass a bucket taken from
+ * kmalloc_caches, so __kmalloc_noprof() has the same size/gfp semantics.
+ */
+void *kmalloc_trace(struct kmem_cache *s, gfp_t flags, size_t size)
+{
+	return __kmalloc_noprof(size, flags);
+}
+EXPORT_SYMBOL(kmalloc_trace);
+
 /**
  * kmalloc_nolock - Allocate an object of given size from any context.
  * @size: size to allocate
