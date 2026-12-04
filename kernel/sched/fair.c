@@ -9385,6 +9385,7 @@ idle:
 
 	return NULL;
 }
+EXPORT_SYMBOL_GPL(pick_next_task_fair);
 
 static struct task_struct *
 fair_server_pick_task(struct sched_dl_entity *dl_se, struct rq_flags *rf)
