@@ -468,22 +468,72 @@ static int fw_decompress_xz(struct device *dev, struct fw_priv *fw_priv,
 #endif /* CONFIG_FW_LOADER_COMPRESS_XZ */
 
 /* direct firmware loading support */
-static char fw_path_para[256];
+#define CUSTOM_FW_PATH_COUNT	10
+#define FW_PATH_SIZE		256
+static char fw_path_para[CUSTOM_FW_PATH_COUNT][FW_PATH_SIZE];
 static const char * const fw_path[] = {
-	fw_path_para,
+	fw_path_para[0],
+	fw_path_para[1],
+	fw_path_para[2],
+	fw_path_para[3],
+	fw_path_para[4],
+	fw_path_para[5],
+	fw_path_para[6],
+	fw_path_para[7],
+	fw_path_para[8],
+	fw_path_para[9],
 	"/lib/firmware/updates/" UTS_RELEASE,
 	"/lib/firmware/updates",
 	"/lib/firmware/" UTS_RELEASE,
 	"/lib/firmware"
 };
 
-/*
- * Typical usage is that passing 'firmware_class.path=$CUSTOMIZED_PATH'
- * from kernel command line because firmware_class is generally built in
- * kernel instead of module.
- */
-module_param_string(path, fw_path_para, sizeof(fw_path_para), 0644);
-MODULE_PARM_DESC(path, "customized firmware image search path with a higher priority than default path");
+/* Parameter writes are serialized by the kernel parameter lock. */
+static int firmware_param_path_set(const char *val, const struct kernel_param *kp)
+{
+	static char paths[FW_PATH_SIZE * CUSTOM_FW_PATH_COUNT];
+	char *dirs[CUSTOM_FW_PATH_COUNT];
+	char *cursor = paths, *dir;
+	int i, count = 0;
+
+	if (strscpy(paths, val, sizeof(paths)) < 0)
+		return -ENAMETOOLONG;
+
+	while ((dir = strsep(&cursor, ","))) {
+		dir = strim(dir);
+		if (!*dir)
+			continue;
+		if (count == CUSTOM_FW_PATH_COUNT)
+			return -E2BIG;
+		if (strlen(dir) >= FW_PATH_SIZE)
+			return -ENAMETOOLONG;
+		dirs[count++] = dir;
+	}
+
+	for (i = 0; i < count; i++)
+		strscpy(fw_path_para[i], dirs[i], FW_PATH_SIZE);
+	for (; i < CUSTOM_FW_PATH_COUNT; i++)
+		fw_path_para[i][0] = '\0';
+
+	return 0;
+}
+
+static int firmware_param_path_get(char *buffer, const struct kernel_param *kp)
+{
+	int i, count = 0;
+
+	for (i = 0; i < CUSTOM_FW_PATH_COUNT && fw_path_para[i][0]; i++)
+		count += scnprintf(buffer + count, PAGE_SIZE - count, "%s%s",
+				   i ? "," : "", fw_path_para[i]);
+	return count;
+}
+
+static const struct kernel_param_ops firmware_param_ops = {
+	.set = firmware_param_path_set,
+	.get = firmware_param_path_get,
+};
+module_param_cb(path, &firmware_param_ops, NULL, 0644);
+MODULE_PARM_DESC(path, "comma-separated firmware directories searched before defaults");
 
 static int
 fw_get_filesystem_firmware(struct device *device, struct fw_priv *fw_priv,

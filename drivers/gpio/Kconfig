@@ -46,7 +46,9 @@ config GPIOLIB_IRQCHIP
 	bool
 
 config GPIO_SHARED
-	def_bool y
+	# Off for klee: its device tree lists both possible panels with the same
+	# GPIOs, and only the fitted one uses them. The proxy would hold them back.
+	def_bool n
 	depends on HAVE_SHARED_GPIOS || COMPILE_TEST
 	select AUXILIARY_BUS
 

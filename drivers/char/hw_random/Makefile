@@ -55,3 +55,6 @@ obj-$(CONFIG_HW_RANDOM_ROCKCHIP) += rockchip-rng.o
 obj-$(CONFIG_HW_RANDOM_JH7110) += jh7110-trng.o
 obj-$(CONFIG_HW_RANDOM_XILINX) += xilinx-trng.o
 obj-$(CONFIG_HW_RANDOM_QCOM) += qcom-rng.o
+
+# Seeds the random pool before /init on MediaTek phones
+obj-$(CONFIG_HAVE_ARM_SMCCC) += sec-rng-early.o

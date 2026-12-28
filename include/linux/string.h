@@ -202,6 +202,23 @@ extern __kernel_size_t strnlen(const char *,__kernel_size_t);
 #endif
 #ifndef __HAVE_ARCH_STRPBRK
 extern char * strpbrk(const char *,const char *);
+
+#ifdef KBUILD_VENDOR_COMPAT
+/* Removed in 7.3; the vendor drivers still depend on its exact behaviour. */
+static inline char *vendor_strncpy(char *dest, const char *src, size_t count)
+{
+	char *tmp = dest;
+
+	while (count) {
+		if ((*tmp = *src) != 0)
+			src++;
+		tmp++;
+		count--;
+	}
+	return dest;
+}
+#define strncpy(dest, src, count) vendor_strncpy(dest, src, count)
+#endif
 #endif
 #ifndef __HAVE_ARCH_STRSEP
 extern char * strsep(char **,const char *);

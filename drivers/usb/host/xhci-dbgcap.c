@@ -10,6 +10,7 @@
 #include <linux/device.h>
 #include <linux/dma-mapping.h>
 #include <linux/errno.h>
+#include <linux/export.h>
 #include <linux/kstrtox.h>
 #include <linux/list.h>
 #include <linux/nls.h>
@@ -1592,6 +1593,7 @@ int xhci_create_dbc_dev(struct xhci_hcd *xhci)
 
 	return ret;
 }
+EXPORT_SYMBOL_GPL(xhci_create_dbc_dev);
 
 void xhci_remove_dbc_dev(struct xhci_hcd *xhci)
 {
@@ -1605,6 +1607,7 @@ void xhci_remove_dbc_dev(struct xhci_hcd *xhci)
 	xhci->dbc = NULL;
 	spin_unlock_irqrestore(&xhci->lock, flags);
 }
+EXPORT_SYMBOL_GPL(xhci_remove_dbc_dev);
 
 #ifdef CONFIG_PM
 int xhci_dbc_suspend(struct xhci_hcd *xhci)
@@ -1631,6 +1634,7 @@ int xhci_dbc_suspend(struct xhci_hcd *xhci)
 
 	return 0;
 }
+EXPORT_SYMBOL_GPL(xhci_dbc_suspend);
 
 int xhci_dbc_resume(struct xhci_hcd *xhci)
 {
@@ -1651,6 +1655,7 @@ int xhci_dbc_resume(struct xhci_hcd *xhci)
 
 	return ret;
 }
+EXPORT_SYMBOL_GPL(xhci_dbc_resume);
 #endif /* CONFIG_PM */
 
 int xhci_dbc_init(void)
