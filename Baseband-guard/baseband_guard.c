@@ -257,7 +257,11 @@ extern struct lsm_blob_sizes bbg_blob_sizes;
 security_initcall(bbg_init);
 #else
 DEFINE_LSM(baseband_guard) = {
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6,8,0)
+	.id = &bbg_lsmid,
+#else
 	.name = "baseband_guard",
+#endif
 	.init = bbg_init,
 	.blobs = &bbg_blob_sizes
 };
