@@ -9,6 +9,9 @@ obj-$(CONFIG_BBG) += bbg.o
 
 ifneq ($(wildcard $(objtree)/security/selinux/flask.h),)
   $(info -- Baseband-guard: flask.h found, skip generation)
+else ifneq ($(wildcard $(KBUILD_MIXED_TREE)/security/selinux/flask.h),)
+  $(info -- Baseband-guard: flask.h found in KBUILD_MIXED_TREE, skip generation)
+  ccflags-y += -I$(KBUILD_MIXED_TREE)/security/selinux
 else
   $(info -- Baseband-guard: flask.h not found, starting generation)
   $(shell $(HOSTCC) -I$(srctree)/scripts/selinux/genheaders -Wall -Wmissing-prototypes -Wstrict-prototypes -O2 -fomit-frame-pointer -std=gnu89  -I$(srctree)/include/uapi  -I$(srctree)/include  -I$(srctree)/security/selinux/include -o $(objtree)/genheaders $(srctree)/scripts/selinux/genheaders/genheaders.c)
