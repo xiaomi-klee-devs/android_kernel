@@ -80,8 +80,8 @@ jobs:
         tag_name: ${{ env.TAG }}
         files: artifact/*
         body: |
-          Device Target: Generic Kernel Image 6.18
+          Device Target: Generic Kernel Image 7.3
           Kernel Source: https://github.com/xiaomi-klee-devs/android_kernel.git
-          Kernel Version: 6.18
+          Kernel Version: 7.3
           Variant: Auto (NoKSU + KSU if CONFIG_KSU detected)
           Clang: AOSP Clang
