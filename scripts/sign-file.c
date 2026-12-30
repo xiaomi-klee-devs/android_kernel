@@ -287,7 +287,8 @@ int main(int argc, char **argv)
 		cms = CMS_sign(NULL, NULL, NULL, NULL, flags);
 		ERR(!cms, "CMS_sign");
 
-		ERR(!CMS_add1_signer(cms, x509, private_key, digest_algo, flags),
+		ERR(!CMS_add1_signer(cms, x509, private_key, digest_algo,
+				     flags & ~CMS_PARTIAL),
 		    "CMS_add1_signer");
 		ERR(CMS_final(cms, bm, NULL, flags) != 1,
 		    "CMS_final");
